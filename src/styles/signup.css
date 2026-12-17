@@ -1,0 +1,176 @@
+/* PetPals — sign-up page (requires tokens.css + main.css + login.css) */
+
+.auth__view--wide { max-width: 32rem; }
+
+/* ---------- Stepper ---------- */
+.stepper { display: flex; align-items: center; gap: .75rem; margin-bottom: 2rem; }
+.stepper__step { display: flex; align-items: center; gap: .5rem; font-size: .875rem; font-weight: 600; color: var(--muted-foreground); transition: color .3s; }
+.stepper__dot {
+  width: 1.75rem; height: 1.75rem; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .75rem; font-weight: 700; background: var(--muted); color: var(--muted-foreground);
+  transition: background-color .3s, color .3s;
+}
+.stepper__step.is-current { color: var(--foreground); }
+.stepper__step.is-current .stepper__dot,
+.stepper__step.is-done .stepper__dot { background: var(--primary); color: var(--primary-foreground); }
+.stepper__line { flex: 1; height: 2px; border-radius: 2px; background: var(--border); position: relative; overflow: hidden; }
+.stepper__line::after {
+  content: ''; position: absolute; inset: 0; background: var(--primary);
+  transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease-out);
+}
+.stepper[data-step="2"] .stepper__line::after,
+.stepper[data-step="3"] .stepper__line::after { transform: scaleX(1); }
+
+/* ---------- Role cards ---------- */
+.role-cards { display: grid; gap: 1rem; margin-bottom: 1.5rem; }
+@media (min-width: 640px) { .role-cards { grid-template-columns: 1fr 1fr; } }
+.role-card {
+  position: relative; width: 100%; height: 100%; text-align: left;
+  background: var(--card); border: 2px solid var(--border); border-radius: var(--radius); padding: 1.25rem;
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+.role-card:hover { transform: translateY(-3px); border-color: color-mix(in oklch, var(--primary) 50%, var(--border)); }
+.role-card[aria-checked="true"] {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--primary) 15%, transparent), var(--shadow);
+}
+.role-card .tile { margin-bottom: 1rem; }
+.role-card h3 { font-size: 1.125rem; font-weight: 700; }
+.role-card p { font-size: .875rem; color: var(--muted-foreground); margin-top: .25rem; }
+.role-card__check {
+  position: absolute; top: .9rem; right: .9rem; width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  border: 2px solid var(--border); display: flex; align-items: center; justify-content: center;
+  transition: background-color .2s, border-color .2s;
+}
+.role-card__check svg { opacity: 0; transform: scale(.5); transition: opacity .25s, transform .25s var(--ease-spring); }
+.role-card[aria-checked="true"] .role-card__check { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+.role-card[aria-checked="true"] .role-card__check svg { opacity: 1; transform: scale(1); }
+
+/* Tooltip above the provider card (reuses .role-hint from login.css) */
+.role-card-wrap { position: relative; }
+.role-card-wrap .role-hint::before { left: 50%; }
+.role-card-wrap .role-hint { transform-origin: 50% 100%; }
+.role-card-wrap .role-hint::after { left: 0; }
+
+.btn--block { width: 100%; }
+.btn[disabled] { opacity: .4 !important; filter: saturate(.4); pointer-events: none; }
+.divider--spaced { margin-block: 1.5rem; }
+
+/* ---------- Details step ---------- */
+.details__bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.grid-2 { display: grid; gap: 1rem; }
+@media (min-width: 640px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+.seg button[aria-pressed="true"] { color: var(--primary-foreground); }
+.optional { font-size: .65rem; font-weight: 600; text-transform: none; letter-spacing: 0; opacity: .7; }
+.group-label {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .5rem;
+  font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted-foreground);
+}
+.group-label.is-error { color: var(--destructive); }
+.chips--form .chip { font-size: .8rem; font-weight: 600; padding: .4rem .8rem; }
+.chips--form + .field { margin-top: .75rem; }
+
+/* role-specific blocks */
+.auth-form[data-role="owner"] .for-provider,
+.auth-form[data-role="provider"] .for-owner,
+.auth-form[data-role="owner"] .for-business,
+.auth-form:not([data-kind="business"]) .for-business { display: none; }
+
+/* Password strength */
+.meter-row { display: flex; align-items: center; gap: .75rem; margin-top: .5rem; padding-inline: .25rem; }
+.meter { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.meter span { height: 4px; border-radius: 4px; background: var(--border); transition: background-color .3s; }
+.meter-row__label { width: 3.5rem; text-align: right; font-size: .75rem; font-weight: 600; color: var(--muted-foreground); }
+
+.checks { display: grid; gap: .5rem; font-size: .875rem; }
+.checks label { display: flex; align-items: flex-start; gap: .5rem; cursor: pointer; }
+.checks input { margin-top: .15rem; flex-shrink: 0; }
+.checks .text-muted { color: var(--muted-foreground); }
+.checks label.is-error { color: var(--destructive); animation: shake .4s; }
+
+/* ---------- Showcase text under the ticket (title + list) ---------- */
+.showcase__title { font-size: 1.875rem; font-weight: 700; color: #fff; }
+.showcase__title span { color: var(--primary); }
+.showcase__title .showcase__title-a { color: #fff; }
+.showcase__list { display: grid; gap: .5rem; font-size: .875rem; opacity: .85; }
+.showcase__list li { display: flex; align-items: center; gap: .5rem; }
+.showcase__list .icon { color: var(--primary); }
+
+/* Provider kind (decides the dashboard) */
+.kind-pick { margin: 1.25rem 0 1.75rem; animation: rise .45s var(--ease-out) both; }
+.kind-cards { display: grid; gap: .6rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 520px) { .kind-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kind-card { position: relative; display: flex; align-items: center; gap: .75rem; padding: .8rem 2.2rem .8rem .8rem; border-radius: var(--radius-md); border: 1.5px solid var(--border); background: var(--card); text-align: left; transition: border-color .2s, background-color .2s, transform .2s; }
+.kind-card:hover { border-color: color-mix(in oklch, var(--primary) 50%, var(--border)); transform: translateY(-1px); }
+.kind-card b { display: block; font-size: .92rem; }
+.kind-card small { display: block; font-size: .75rem; color: var(--muted-foreground); line-height: 1.35; }
+.kind-card .role-card__check { position: absolute; top: .55rem; right: .55rem; }
+.kind-card[aria-checked="true"] { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 9%, var(--card)); }
+.kind-card[aria-checked="true"] .tile { background: var(--primary); color: var(--primary-foreground); }
+.kind-card[aria-checked="true"] .role-card__check svg { opacity: 1; transform: scale(1); }
+.kind-card[aria-checked="true"] .role-card__check { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+
+/* a short error under a field (passwords don't match, Y-tunnus) */
+/* repeated password matches */
+.field__ok { flex: none; color: var(--primary); margin-right: .25rem; }
+
+/* company name + Y-tunnus: the same gap as between the other fields */
+.su-stack { display: grid; gap: .9rem; }
+
+/* ---------- Right side: a ticket to the dashboard (colour = --tint of the role / kind) ---------- */
+.tk-show {
+  justify-content: flex-start; gap: 1.75rem;
+  background:
+    radial-gradient(60% 45% at 85% 0%, color-mix(in oklch, var(--tint) 26%, transparent), transparent 70%),
+    var(--dark);
+  transition: background .6s;
+}
+.tk-show .showcase__title { margin-top: auto; }
+.tk-show .showcase__title span { color: var(--tint); }
+.tk-show .showcase__title .showcase__title-a { color: #fff; }
+.tk { display: grid; grid-template-columns: minmax(0, 1fr) 6.25rem; filter: drop-shadow(0 24px 30px rgb(0 0 0 / .55)); animation: tkPrint 1s var(--ease-out); }
+@keyframes tkPrint { from { clip-path: inset(0 0 100% 0); transform: translateY(-1rem); } to { clip-path: inset(0); } }
+/* the round notches between the ticket and the stub */
+.tk__main, .tk__stub { --n: radial-gradient(circle .7rem at var(--x) 0, #0000 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle .7rem at var(--x) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; -webkit-mask: var(--n); mask: var(--n); }
+.tk__main { --x: 100%; background: var(--card); border-radius: 1.2rem 0 0 1.2rem; padding: 1.1rem 1.25rem; display: grid; gap: .9rem; }
+.tk__stub {
+  --x: 0; background: var(--tint); color: var(--primary-foreground); border-radius: 0 1.2rem 1.2rem 0; padding: 1rem .6rem;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: center; border-left: 2px dashed color-mix(in oklch, var(--dark) 45%, transparent);
+  transition: transform .5s var(--ease-spring, cubic-bezier(.34, 1.56, .64, 1)); transform-origin: 0 100%;
+}
+.tk:hover .tk__stub { transform: rotate(6deg) translateX(.4rem); }
+.tk__stub small { font-size: .6rem; font-weight: 800; letter-spacing: .08em; }
+.tk__bars { width: 2.2rem; flex: 1; min-height: 4rem; margin: .7rem 0; opacity: .8;
+  background: repeating-linear-gradient(0deg, currentColor 0 2px, transparent 2px 4px, currentColor 4px 5px, transparent 5px 8px, currentColor 8px 11px, transparent 11px 13px); }
+.tk__head { display: flex; justify-content: space-between; gap: 1rem; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground); }
+.tk__head b { color: var(--tint); }
+.tk__route { display: grid; grid-template-columns: auto minmax(2.5rem, 1fr) minmax(0, auto); gap: .8rem; align-items: center; }
+.tk__pt { min-width: 0; }
+.tk__pt small, .tk__foot small { display: block; font-size: .65rem; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .06em; }
+.tk__pt b { display: block; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.2; overflow-wrap: anywhere; }
+.tk__pt--to { text-align: right; }
+.tk__pt--to b { color: var(--tint); }
+.tk__path { position: relative; height: 1.4rem; border-top: 2px dotted var(--border); margin-top: .9rem; }
+.tk__path .icon { position: absolute; top: -.8rem; left: 0; color: var(--tint); background: var(--card); animation: tkWalk 2.2s var(--ease-out) .5s both; }
+@keyframes tkWalk { to { left: calc(100% - 1rem); } }
+.tk__foot { border-top: 1px solid var(--border); padding-top: .75rem; }
+.tk__chips { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .35rem; }
+.tk__chips span { font-size: .72rem; font-weight: 700; padding: .18rem .55rem; border-radius: var(--radius-pill); background: color-mix(in oklch, var(--tint) 16%, var(--card)); color: var(--tint); }
+@media (prefers-reduced-motion: reduce) { .tk, .tk__path .icon { animation: none; } .tk__path .icon { left: calc(100% - 1rem); } }
+
+/* the provider kind cards take the colour of their dashboard (--k is set per card in Signup.jsx) */
+.kind-card:hover { border-color: color-mix(in oklch, var(--k, var(--primary)) 50%, var(--border)); }
+.kind-card[aria-checked="true"] { border-color: var(--k, var(--primary)); background: color-mix(in oklch, var(--k, var(--primary)) 10%, var(--card)); }
+.kind-card[aria-checked="true"] .tile,
+.kind-card[aria-checked="true"] .role-card__check { background: var(--k, var(--primary)); border-color: var(--k, var(--primary)); color: var(--primary-foreground); }
+
+/* text under the ticket */
+.tk-copy { margin-top: auto; display: grid; gap: 1rem; animation: tkCopy .5s var(--ease-out); }
+.tk-show .showcase__title { margin-top: 0; }
+@keyframes tkCopy { from { opacity: 0; transform: translateY(10px); } }
+.tk-list { opacity: 1; font-size: .92rem; gap: .6rem; }
+.tk-list li { color: color-mix(in oklch, #fff 88%, transparent); }
+.tk-list__ic { flex: none; width: 1.9rem; height: 1.9rem; border-radius: .6rem; display: flex; align-items: center; justify-content: center; background: color-mix(in oklch, var(--tint) 20%, transparent); }
+.tk-list .icon { color: var(--tint); }
+@media (prefers-reduced-motion: reduce) { .tk-copy { animation: none; } }

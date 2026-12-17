@@ -1,0 +1,50 @@
+/* PetPals — Graphite Lime design tokens
+   Dark graphite surfaces, lime primary, soft lilac secondary. */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --background: oklch(0.1750 0.0040 150);
+  --foreground: oklch(0.9600 0.0080 120);
+  --card: oklch(0.2200 0.0050 150);
+  --card-foreground: var(--foreground);
+  --muted: oklch(0.2650 0.0060 150);
+  --muted-foreground: oklch(0.7000 0.0100 130);
+  --border: oklch(0.3200 0.0080 150);
+  --dark: oklch(0.1300 0.0040 150);
+
+  /* Brand */
+  --primary: oklch(62.03% 0.16102 147.021);
+  --primary-foreground: oklch(0.1800 0.0200 130);
+  --secondary: oklch(0.8000 0.0900 300);           /* soft lilac */
+  --secondary-foreground: oklch(0.2000 0.0300 300);
+  --accent: oklch(0.3100 0.0700 128);              /* deep lime tint */
+  --accent-foreground: oklch(0.9000 0.1900 128);
+  --destructive: oklch(0.6500 0.2200 25);
+  --ring: var(--primary);
+  --online: oklch(0.7 0.17 150);
+
+  /* Map */
+  --map-bg: oklch(0.2300 0.0100 150);
+
+  /* Type */
+  /* Montserrat / Manrope are Cyrillic fallbacks for RU / UA (only downloaded when Cyrillic text is on the page) */
+  --font-sans: 'Plus Jakarta Sans', 'Manrope', system-ui, sans-serif;
+  --font-display: 'Outfit', 'Montserrat', system-ui, sans-serif;
+
+  /* Shape & depth */
+  --radius: 1.25rem;
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-xl: 1.75rem;
+  --radius-2xl: 2rem;
+  --radius-pill: 999px;
+  --shadow-sm: 0 2px 8px -2px rgb(0 0 0 / 0.40);
+  --shadow: 0 8px 24px -8px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.04);
+  --shadow-lg: 0 24px 48px -16px rgb(0 0 0 / 0.70), inset 0 1px 0 rgb(255 255 255 / 0.05);
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+}

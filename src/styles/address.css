@@ -1,0 +1,76 @@
+/* Address picker (components/AddressPicker.jsx): street with suggestions, flat, postcode, precision line, pin map */
+.adr { display: grid; gap: .625rem; min-width: 0; }
+.adr__row { display: grid; gap: .75rem; }
+@media (min-width: 640px) {
+  .adr__row--unit { grid-template-columns: 1fr 9rem; }
+  .adr__row--zip { grid-template-columns: 1fr 8rem; }
+  .adr__row--unit.adr__row--zip { grid-template-columns: 1fr 8.5rem 7.5rem; }
+}
+.adr__street { min-width: 0; }
+.adr__list li { display: flex !important; align-items: flex-start; gap: .55rem; }
+.adr__list li .icon { margin-top: .2rem; color: var(--primary); flex: none; }
+.adr__list li b { display: block; font-weight: 700; }
+.adr__list li small { display: block; font-size: .75rem; font-weight: 500; color: var(--muted-foreground); }
+
+.adr__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.adr__status { display: flex; align-items: flex-start; gap: .4rem; margin: 0 !important; font-size: .78rem; font-weight: 600; line-height: 1.35; flex: 1 1 14rem; }
+.adr__status .icon { margin-top: .1rem; flex: none; }
+.adr__status--ok { color: var(--primary); }
+.adr__status--warn { color: oklch(0.85 0.15 85); }
+.adr__status--none { color: var(--muted-foreground); }
+.adr__locate { flex: none; }
+.adr__spin { animation: city-spin .8s linear infinite; }
+@keyframes city-spin { to { transform: rotate(360deg); } }
+.adr__priv { display: flex; align-items: flex-start; gap: .4rem; margin: 0 !important; font-size: .75rem; color: var(--muted-foreground); line-height: 1.4; }
+.adr__priv .icon { margin-top: .1rem; flex: none; }
+
+/* the map: pin fixed in the middle, the tiles move under it */
+.adr-map { display: grid; gap: .35rem; animation: adr-in .3s ease-out; }
+@keyframes adr-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.adr-map__view {
+  position: relative; overflow: hidden; border-radius: var(--radius-md); border: 1.5px solid var(--border);
+  background: var(--map-bg); cursor: grab; touch-action: none; user-select: none; outline: none;
+  isolation: isolate; /* the pin and zoom buttons stay under modal headers / footers */
+}
+.adr-map__view:focus-visible { border-color: var(--primary); box-shadow: 0 0 0 4px color-mix(in oklch, var(--primary) 18%, transparent); }
+.adr-map__view.is-drag { cursor: grabbing; }
+.adr-map__tiles { position: absolute; inset: 0; filter: invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.7); }
+.adr-map__tiles img { position: absolute; width: 256px; height: 256px; max-width: none !important; pointer-events: none; }
+.adr-map__pin {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -100%); z-index: 2; pointer-events: none;
+  color: var(--primary); filter: drop-shadow(0 3px 4px hsl(0 0% 0% / .55)); transition: transform .15s ease-out;
+}
+.adr-map__pin .icon { width: 2.1rem; height: 2.1rem; fill: color-mix(in oklch, var(--primary) 35%, transparent); }
+.adr-map__pin::after { /* the exact point under the pin */
+  content: ''; position: absolute; left: 50%; bottom: -3px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%;
+  background: var(--primary); box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 30%, transparent);
+}
+.adr-map__view.is-drag .adr-map__pin { transform: translate(-50%, calc(-100% - 8px)); }
+.adr-map__zoom { position: absolute; right: .5rem; top: .5rem; z-index: 3; display: grid; gap: 2px; }
+.adr-map__zoom button {
+  display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border: 1px solid var(--border);
+  background: var(--card); color: var(--foreground); cursor: pointer;
+}
+.adr-map__zoom button:first-child { border-radius: .5rem .5rem 0 0; }
+.adr-map__zoom button:last-child { border-radius: 0 0 .5rem .5rem; }
+.adr-map__zoom button:hover { background: var(--muted); }
+.adr-map__credit {
+  position: absolute; right: 0; bottom: 0; z-index: 3; padding: 1px 6px; font-size: .625rem;
+  background: color-mix(in oklch, var(--card) 85%, transparent); color: var(--muted-foreground) !important; border-top-left-radius: 6px;
+}
+.adr-map__hint { display: flex; align-items: center; gap: .35rem; margin: 0 !important; font-size: .72rem; color: var(--muted-foreground); }
+@media (prefers-reduced-motion: reduce) { .adr-map, .adr-map__pin { animation: none; transition: none; } }
+/* suggestions under a field outside the picker (home page search) */
+.adr-anchor { position: relative; }
+.adr-anchor > .adr__list { text-align: left; }
+.city-pick__list.adr__list { max-height: 20rem; }
+/* the list's own look (dashboard.css styles .city-pick__list too, but the home page doesn't load it) */
+.adr__list {
+  position: absolute; z-index: 40; left: 0; right: 0; top: calc(100% + .375rem);
+  overflow-y: auto; margin: 0; padding: .375rem; list-style: none;
+  background: var(--card); box-shadow: 0 12px 32px -12px hsl(0 0% 0% / .45);
+}
+.adr__list li { padding: .5rem .75rem; border-radius: calc(var(--radius-md) - 4px); font-size: .875rem; font-weight: 600; cursor: pointer; }
+.adr__list li:hover, .adr__list li[aria-selected="true"] { background: color-mix(in oklch, var(--primary) 16%, transparent); color: var(--foreground); }
+.adr__list .city-pick__none { color: var(--muted-foreground); font-weight: 500; cursor: default; }
+.adr__list .city-pick__none:hover { background: none; }

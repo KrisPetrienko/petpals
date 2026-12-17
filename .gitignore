@@ -1,0 +1,8 @@
+node_modules
+dist
+.env.local
+
+# editor / AI-assistant design prompts and mockups (not part of the site)
+.windsurfrules
+.cursor/
+.superdesign/

@@ -1,0 +1,81 @@
+/* Account button + menu in the top bar (also used on the home page, which doesn't load the dashboard styles). Same rules as dashboard.css / provider.css. */
+.dash-user { display: flex; align-items: center; gap: .5rem; padding: .25rem .5rem .25rem .25rem; border-radius: var(--radius-pill); transition: background-color .2s; }
+.dash-user:hover { background: var(--muted); }
+.dash-user img { width: 2.25rem; height: 2.25rem; border-radius: 50%; object-fit: cover; }
+.dash-user span, .dash-user .icon { display: none; }
+@media (min-width: 768px) { .dash-user span, .dash-user .icon { display: inline-flex; } .dash-user span { font-size: .875rem; font-weight: 600; } }
+.dash-bell { position: relative; }
+.dash-menu { position: absolute; right: 0; top: 3rem; z-index: 50; width: min(20rem, calc(100vw - 32px)); padding: .5rem; }
+.dash-menu[hidden] { display: none; }
+.dash-notif { width: 100%; display: flex; gap: .75rem; padding: .75rem; border-radius: var(--radius-sm); text-align: left; font-size: .875rem; transition: background-color .2s; }
+.dash-notif:hover { background: var(--muted); }
+.dash-notif .tile { width: 2.25rem; height: 2.25rem; border-radius: 50%; }
+.dash-notif small { display: block; font-size: .75rem; color: var(--muted-foreground); }
+.user-menu__list { width: min(16rem, calc(100vw - 32px)); }
+.user-menu__head { display: flex; align-items: center; gap: .625rem; padding: .5rem .75rem .75rem; border-bottom: 1px solid var(--border); margin-bottom: .25rem; font-size: .875rem; }
+.user-menu__head img { width: 2rem; height: 2rem; border-radius: 50%; object-fit: cover; }
+.user-menu__list .dash-notif { align-items: center; }
+.user-menu__out { color: var(--destructive); }
+.dash-user small { display: block; font-size: .7rem; font-weight: 700; color: var(--star); text-align: left; }
+.dash-user .pro-who { display: none; text-align: left; line-height: 1.2; }
+@media (min-width: 768px) { .dash-user .pro-who { display: block; } }
+.user-menu .dash-menu { top: 3.25rem; }
+.user-menu button.dash-notif { background: none; border: 0; color: inherit; cursor: pointer; font: inherit; }
+.user-menu .dash-notif:hover { background: var(--muted); }
+.dash-user { background: none; border: 0; color: inherit; cursor: pointer; font: inherit; }
+.mobile-menu__out { text-align: left; color: var(--destructive); background: none; border: 0; font: inherit; cursor: pointer; padding: 0; }
+.nav__actions .user-menu { margin-left: .25rem; }
+.nav__actions .dash-user .pro-who { white-space: nowrap; max-width: 11rem; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Account menu, 2026-12: account card on top, items with a hint, log out apart ---------- */
+.user-menu__list { width: min(18.5rem, calc(100vw - 32px)) !important; padding: .4rem !important; overflow: hidden; transform-origin: top right; }
+.user-menu__list:not([hidden]) { animation: umIn .18s cubic-bezier(.2, .8, .2, 1); }
+@keyframes umIn { from { opacity: 0; transform: translateY(-6px) scale(.97); } to { opacity: 1; transform: none; } }
+.user-menu__chev { transition: transform .2s; }
+.user-menu__chev.is-open { transform: rotate(180deg); }
+.user-menu__head { display: flex !important; align-items: center; gap: .75rem !important; margin: -.4rem -.4rem .4rem !important; padding: 1rem 1rem .9rem !important; border-bottom: 1px solid var(--border); background: radial-gradient(120% 160% at 0 0, color-mix(in oklch, var(--primary) 30%, transparent), transparent 65%), radial-gradient(100% 140% at 100% 0, color-mix(in oklch, var(--secondary) 22%, transparent), transparent 60%); }
+.user-menu__head img { width: 3rem !important; height: 3rem !important; border-radius: 1rem !important; object-fit: cover; border: 2px solid var(--card); flex-shrink: 0; }
+.user-menu__head > div { min-width: 0; display: flex; flex-direction: column; gap: .1rem; }
+.user-menu__head b { font-family: var(--font-display); font-size: 1rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-menu__sub { font-size: .72rem; font-weight: 700; color: var(--star, oklch(0.85 0.16 90)); }
+.user-menu__status { display: inline-flex; align-items: center; gap: .35rem; align-self: flex-start; margin-top: .25rem; padding: .15rem .55rem; border-radius: 999px; font-size: .68rem; font-weight: 600; background: var(--muted); color: var(--muted-foreground); }
+.user-menu__status i { width: .4rem; height: .4rem; border-radius: 50%; background: var(--muted-foreground); }
+.user-menu__status.is-on { background: color-mix(in oklch, var(--primary) 16%, transparent); color: var(--accent-foreground); }
+.user-menu__status.is-on i { background: var(--primary); }
+.user-menu__items { display: grid; gap: .1rem; padding-bottom: .35rem; margin-bottom: .35rem; border-bottom: 1px solid var(--border); }
+.user-menu__item { width: 100%; display: flex; align-items: center; gap: .7rem; padding: .55rem .6rem; border-radius: .8rem; text-align: left; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; transition: background-color .15s; }
+.user-menu__item:hover, .user-menu__item:focus-visible { background: var(--muted); outline: none; }
+.user-menu__ico { width: 2.1rem; height: 2.1rem; border-radius: .7rem; display: grid; place-items: center; flex-shrink: 0; background: var(--muted); color: var(--accent-foreground); transition: background-color .15s; }
+.user-menu__item:hover .user-menu__ico { background: var(--accent); }
+.user-menu__txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.user-menu__txt b { font-size: .86rem; font-weight: 600; }
+.user-menu__txt small { font-size: .72rem; color: var(--muted-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-menu__go { color: var(--muted-foreground); opacity: 0; transform: translateX(-4px); transition: opacity .15s, transform .15s; }
+.user-menu__item:hover .user-menu__go { opacity: 1; transform: none; }
+.user-menu__out { color: var(--destructive); }
+.user-menu__out .user-menu__ico { background: color-mix(in oklch, var(--destructive) 12%, transparent); color: var(--destructive); }
+.user-menu__out:hover .user-menu__ico { background: color-mix(in oklch, var(--destructive) 20%, transparent); }
+
+/* ---------- Account button (top right), 2026-12: a pill with the photo in a ring, name + rating, a chevron ---------- */
+.um-btn.dash-user { display: inline-flex; align-items: center; gap: .6rem; padding: .3rem .4rem .3rem .3rem; border-radius: 999px; border: 1px solid var(--border); background: color-mix(in oklch, var(--card) 80%, transparent); transition: border-color .2s, background-color .2s, box-shadow .2s; }
+.um-btn.dash-user:hover { border-color: color-mix(in oklch, var(--primary) 45%, var(--border)); background: var(--card); }
+.um-btn.dash-user.is-open { border-color: var(--primary); background: var(--card); box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 18%, transparent); }
+.um-btn__ava { position: relative; display: inline-flex; flex-shrink: 0; }
+.um-btn.dash-user .um-btn__ava img { width: 2.15rem; height: 2.15rem; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px color-mix(in oklch, var(--primary) 55%, transparent); }
+.um-btn__dot { position: absolute; right: -1px; bottom: -1px; width: .7rem; height: .7rem; border-radius: 50%; background: var(--muted-foreground); border: 2px solid var(--card); }
+.um-btn__dot.is-on { background: var(--primary); }
+.um-btn.dash-user .um-btn__who { display: none; line-height: 1.15; text-align: left; max-width: 11rem; }
+.um-btn__who b { display: block; font-size: .84rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.um-btn.dash-user .um-btn__who small { display: block; margin-top: .1rem; font-size: .7rem; font-weight: 700; color: oklch(0.86 0.15 90); white-space: nowrap; }
+.um-btn__chev { width: 1.5rem; height: 1.5rem; border-radius: 50%; display: none; place-items: center; background: var(--muted); color: var(--muted-foreground); transition: background-color .2s, color .2s; }
+.um-btn.dash-user.is-open .um-btn__chev, .um-btn.dash-user:hover .um-btn__chev { background: color-mix(in oklch, var(--primary) 20%, var(--muted)); color: var(--accent-foreground); }
+@media (min-width: 768px) {
+  .um-btn.dash-user { padding-right: .45rem; }
+  .um-btn.dash-user .um-btn__who { display: block; }
+  .um-btn__chev { display: inline-grid; }
+}
+@media (max-width: 767px) { .um-btn.dash-user { padding: .2rem; } }
+.um-btn.dash-user .um-btn__ava { display: inline-flex; }
+.um-btn.dash-user .um-btn__chev { display: none; align-items: center; justify-content: center; }
+@media (min-width: 768px) { .um-btn.dash-user .um-btn__chev { display: inline-flex; } }
+.um-btn.dash-user .um-btn__who small.is-muted, .user-menu__sub.is-muted { color: var(--muted-foreground); font-weight: 600; }
